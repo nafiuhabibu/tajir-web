@@ -39,7 +39,7 @@ if (document.querySelector('.controls')) {
 const slides = [
   [photo.getAttribute('src'), title.innerHTML, copy.textContent],
   ['assets/img/ads1.webp', 'Build the skills<br><em>to lead your team.</em>', 'Learn how to manage daily operations, plan for growth and stay compliant through our business training sessions.'],
-  ['assets/img/ads4.webp', 'Plan ahead for<br><em>your next move.</em>', 'Work with our team to prepare a business plan and gather the documents you need for a loan or grant application.']
+  ['assets/img/about.png', 'Plan ahead for<br><em>your next move.</em>', 'Work with our team to prepare a business plan and gather the documents you need for a loan or grant application.']
 ];
 let slide = 0;
 document.querySelectorAll('.controls button').forEach((button, index) => {
