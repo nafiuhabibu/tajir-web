@@ -35,6 +35,7 @@ updateNavigation();
 const photo = document.querySelector('.scene');
 const title = document.querySelector('h1');
 const copy = document.querySelector('.stage p');
+if (document.querySelector('.controls')) {
 const slides = [
   [photo.getAttribute('src'), title.innerHTML, copy.textContent],
   ['assets/img/ads1.webp', 'Build the skills<br><em>to lead your team.</em>', 'Learn how to manage daily operations, plan for growth and stay compliant through our business training sessions.'],
@@ -52,3 +53,40 @@ document.querySelectorAll('.controls button').forEach((button, index) => {
     document.querySelector('.track').style.setProperty('--progress', (slide + 1) * 100 / slides.length + '%');
   };
 });
+
+}
+
+const booking = document.querySelector('#booking');
+const request = document.querySelector('#request');
+const {service, day, client, period} = request.elements;
+const lagosDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Africa/Lagos'});
+document.querySelectorAll('[data-book]').forEach(button => {
+  button.onclick = () => {
+    service.value = button.dataset.book || 'General consultation';
+    day.min = lagosDate.format(new Date());
+    booking.showModal();
+  };
+});
+booking.querySelector('.dismiss').onclick = () => booking.close();
+booking.onclick = event => {
+  if (event.target === booking && !booking.matches(':hover')) booking.close();
+};
+request.onsubmit = event => {
+  event.preventDefault();
+  day.min = lagosDate.format(new Date());
+  if (!request.reportValidity()) return;
+  const greeting = client.value.trim() ? ' My name is ' + client.value.trim() + '.' : '';
+  const message = [
+    'Hello Tajir!' + greeting + ' I would like a free consultation.',
+    'Service: ' + service.value,
+    'Preferred date: ' + (day.value || 'Flexible'),
+    'Time in Nigeria: ' + period.value,
+    'Please confirm a suitable time. Thank you.'
+  ].join('\n');
+  const encoded = encodeURIComponent(message);
+  if (event.submitter?.value === 'email') {
+    location.href = 'mailto:nafiuhabibu@tajir.com.ng?subject=Consultation%20request&body=' + encoded;
+  } else {
+    window.open('https://wa.me/2348034808770?text=' + encoded, '_blank', 'noopener,noreferrer');
+  }
+};
